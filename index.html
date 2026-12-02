@@ -730,22 +730,20 @@
                     
                     <!-- Alert Notification Box -->
                     <div id="form-toast" class="hidden mb-6 p-4 rounded-sm text-xs font-medium border"></div>
-
-                    <form id="lead-form" class="space-y-6" onsubmit="handleFormSubmit(event)">
-                        <!-- Web3Forms Config Placeholder -->
+<form id="lead-form" class="space-y-6" onsubmit="handleFormSubmit(event)">
                         <input type="hidden" name="access_key" value="0f7123d6-9f37-4b8d-9b23-0123148e0ecd">
                         <input type="hidden" name="subject" value="New Site Visit Request - Aura Atelier">
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                             <div>
                                 <label class="block text-xs uppercase tracking-wider text-stone-700 font-semibold mb-2">Full Name *</label>
-                                <input type="text" id="form-name" required placeholder="Eleanor Vance" 
+                                <input type="text" name="name" id="form-name" required placeholder="Eleanor Vance" 
                                        class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-sm text-xs text-stone-900 focus:outline-none focus:border-brass focus:bg-white transition-colors">
                             </div>
 
                             <div>
                                 <label class="block text-xs uppercase tracking-wider text-stone-700 font-semibold mb-2">Phone Number *</label>
-                                <input type="tel" id="form-phone" required placeholder="+1 (555) 000-0000" 
+                                <input type="tel" name="phone" id="form-phone" required placeholder="+1 (555) 000-0000" 
                                        class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-sm text-xs text-stone-900 focus:outline-none focus:border-brass focus:bg-white transition-colors">
                             </div>
                         </div>
@@ -753,30 +751,30 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                             <div>
                                 <label class="block text-xs uppercase tracking-wider text-stone-700 font-semibold mb-2">Property Location / City *</label>
-                                <input type="text" id="form-location" required placeholder="e.g., Beverly Hills / Palm Ridge" 
+                                <input type="text" name="location" id="form-location" required placeholder="e.g., Beverly Hills / Palm Ridge" 
                                        class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-sm text-xs text-stone-900 focus:outline-none focus:border-brass focus:bg-white transition-colors">
                             </div>
 
                             <div>
                                 <label class="block text-xs uppercase tracking-wider text-stone-700 font-semibold mb-2">Estimated Budget Tier *</label>
-                              <select id="budget" name="budget" required class="w-full px-4 py-3.5 bg-white border border-stone-300 text-stone-800 text-sm focus:outline-none focus:border-stone-900 transition-colors">
-  <option value="" disabled selected>Select Estimated Budget (INR)</option>
-  <option value="₹5 Lakhs - ₹10 Lakhs">₹5 Lakhs – ₹10 Lakhs</option>
-  <option value="₹10 Lakhs - ₹20 Lakhs">₹10 Lakhs – ₹20 Lakhs</option>
-  <option value="₹20 Lakhs - ₹40 Lakhs">₹20 Lakhs – ₹40 Lakhs</option>
-  <option value="₹40 Lakhs+">₹40 Lakhs+</option>
-</select>
+                                <select id="form-budget" name="budget" required class="w-full px-4 py-3.5 bg-white border border-stone-300 text-stone-800 text-sm focus:outline-none focus:border-stone-900 transition-colors">
+                                    <option value="" disabled selected>Select Estimated Budget (INR)</option>
+                                    <option value="₹5 Lakhs - ₹10 Lakhs">₹5 Lakhs – ₹10 Lakhs</option>
+                                    <option value="₹10 Lakhs - ₹20 Lakhs">₹10 Lakhs – ₹20 Lakhs</option>
+                                    <option value="₹20 Lakhs - ₹40 Lakhs">₹20 Lakhs – ₹40 Lakhs</option>
+                                    <option value="₹40 Lakhs+">₹40 Lakhs+</option>
+                                    <option value="Custom Estimator Value">Custom Estimator Value</option>
+                                </select>
                             </div>
                         </div>
 
                         <div>
                             <label class="block text-xs uppercase tracking-wider text-stone-700 font-semibold mb-2">Scope of Work & Requirements</label>
-                            <textarea id="form-requirements" rows="4" placeholder="Mention key preferences: Modular Kitchen, Master Bedroom, Lighting preferences, floor plan status..." 
+                            <textarea name="requirements" id="form-requirements" rows="4" placeholder="Mention key preferences: Modular Kitchen, Master Bedroom, Lighting preferences, floor plan status..." 
                                       class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-sm text-xs text-stone-900 focus:outline-none focus:border-brass focus:bg-white transition-colors"></textarea>
                         </div>
 
                         <div class="flex flex-col sm:flex-row items-center gap-4 pt-2">
-                            <!-- Dual Action Buttons -->
                             <button type="submit" id="form-submit-btn" class="w-full sm:w-1/2 py-4 bg-stone-900 hover:bg-brass text-white text-xs font-semibold uppercase tracking-widest rounded-sm transition-all shadow-md">
                                 Submit Request (Email)
                             </button>
@@ -791,6 +789,7 @@
                             🔒 Confidentiality Guaranteed. Your details are never shared with third parties.
                         </p>
                     </form>
+                    
                 </div>
 
             </div>
@@ -1109,25 +1108,36 @@
         }
 
         // 6. Lead Form Submission (Web3Forms + Fallback Simulator)
-        function handleFormSubmit(e) {
+       // 6. Lead Form Submission (Real Web3Forms API)
+        async function handleFormSubmit(e) {
             e.preventDefault();
             const submitBtn = document.getElementById('form-submit-btn');
+            const leadForm = document.getElementById('lead-form');
+            const name = document.getElementById('form-name').value;
+            const phone = document.getElementById('form-phone').value;
+
             submitBtn.innerText = "Transmitting Request...";
             submitBtn.disabled = true;
 
-            const name = document.getElementById('form-name').value;
-            const phone = document.getElementById('form-phone').value;
-            const location = document.getElementById('form-location').value;
-            const budget = document.getElementById('form-budget').value;
-            const requirements = document.getElementById('form-requirements').value;
+            try {
+                const response = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    body: new FormData(leadForm)
+                });
+                const result = await response.json();
 
-            // Simulated API network call for Web3Forms Lead Dispatch
-            setTimeout(() => {
-                showToast(`Thank you ${name}! Your site visit request has been recorded. Our Lead Architect will call you at ${phone} within 2 hours.`, 'success');
+                if (result.success) {
+                    showToast(`Thank you ${name}! Your site visit request has been sent. Our Lead Architect will call you at ${phone} within 2 hours.`, 'success');
+                    leadForm.reset();
+                } else {
+                    showToast(`Error: ${result.message || "Email failed. Check your Web3Forms key."}`, 'error');
+                }
+            } catch (err) {
+                showToast("Network error. Make sure you opened this via Live Server or GitHub Pages (not file://).", 'error');
+            } finally {
                 submitBtn.innerText = "Submit Request (Email)";
                 submitBtn.disabled = false;
-                document.getElementById('lead-form').reset();
-            }, 1200);
+            }
         }
 
         // 7. Instant WhatsApp Pre-filled Dispatch
