@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Atelier Interiors | Bespoke Luxury Interior Design Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            50: '#FDFBF7',
+                            100: '#F5F2EB',
+                            200: '#E6E1D5',
+                            300: '#D5CDBF',
+                            400: '#B0A595',
+                            800: '#2C2825',
+                            900: '#1C1A17',
+                        },
+                        brass: {
+                            DEFAULT: '#C2A374',
+                            light: '#D9BE95',
+                            dark: '#9E7D47',
+                            muted: '#A89270'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth transitions & custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F2EB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C2A374;
+            border-radius: 4px;
+        }
+        .glass-nav {
+            background: rgba(253, 251, 247, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .portfolio-card:hover .portfolio-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .portfolio-overlay {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .tab-btn.active {
+            color: #C2A374;
+            border-bottom-color: #C2A374;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900 font-sans antialiased selection:bg-brass selection:text-white">
+
+    <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
+    <div class="bg-stone-900 text-stone-300 text-xs py-2 px-4 text-center tracking-wider uppercase flex justify-between items-center max-w-full overflow-hidden">
+        <div class="hidden md:flex items-center space-x-4 mx-auto">
+            <span>✨ Accepting Bookings for Q3 & Q4 2026 Projects</span>
+            <span class="text-brass">•</span>
+            <span>🏆 Voted Top Luxury Studio 2025</span>
+            <span class="text-brass">•</span>
+            <span>Free 3D Spatial Planning Consultation</span>
+        </div>
+        <div class="md:hidden mx-auto font-medium text-brass-light">
+            ✨ Free 3D Spatial Planning Consultation
+        </div>
+    </div>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-stone-200/60 transition-all duration-300" id="main-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 border border-brass text-brass flex items-center justify-center font-serif text-xl font-bold rounded-sm transition-colors group-hover:bg-brass group-hover:text-white">
+                        A
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold tracking-wider text-stone-900 block leading-none">AURA ATELIER</span>
+                        <span class="text-[9px] tracking-[0.25em] text-brass uppercase font-medium block mt-1">Interiors & Architecture</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center space-x-8 text-xs uppercase tracking-widest font-medium text-stone-700">
+                    <a href="#origin" class="hover:text-brass transition-colors py-2">Our Origin</a>
+                    <a href="#services" class="hover:text-brass transition-colors py-2">Services</a>
+                    <a href="#portfolio" class="hover:text-brass transition-colors py-2">Portfolio</a>
+                    <a href="#estimator" class="hover:text-brass transition-colors py-2">Estimator</a>
+                    <a href="#faq" class="hover:text-brass transition-colors py-2">FAQ</a>
+                    <a href="#contact" class="hover:text-brass transition-colors py-2">Contact</a>
+                </nav>
+
+                <!-- Action Button & Mobile Menu Toggle -->
+                <div class="flex items-center space-x-4">
+                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs uppercase tracking-widest font-semibold text-white bg-stone-900 rounded-sm hover:bg-brass transition-all duration-300 shadow-sm">
+                        Book Site Visit
+                    </a>
+
+                    <!-- Mobile Hamburger -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu" class="lg:hidden p-2 text-stone-800 hover:text-brass focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path id="hamburger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-stone-50 border-b border-stone-200 px-6 py-6 space-y-4">
+            <a href="#origin" class="mobile-nav-link block text-sm uppercase tracking-wider text-stone-800 hover:text-brass font-medium">Our Origin</a>
+            <a href="#services" class="mobile-nav-link block text-sm uppercase tracking-wider text-stone-800 hover:text-brass font-medium">Services</a>
+            <a href="#portfolio" class="mobile-nav-link block text-sm uppercase tracking-wider text-stone-800 hover:text-brass font-medium">Portfolio Showcase</a>
+            <a href="#estimator" class="mobile-nav-link block text-sm uppercase tracking-wider text-stone-800 hover:text-brass font-medium">Cost Estimator</a>
+            <a href="#faq" class="mobile-nav-link block text-sm uppercase tracking-wider text-stone-800 hover:text-brass font-medium">FAQ</a>
+            <a href="#contact" class="mobile-nav-link block text-sm uppercase tracking-wider text-stone-800 hover:text-brass font-medium">Contact & Location</a>
+            <div class="pt-4 border-t border-stone-200">
+                <a href="#contact" class="mobile-nav-link block w-full text-center py-3 text-xs uppercase tracking-widest font-semibold text-white bg-brass rounded-sm">
+                    Book Site Visit
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative bg-stone-100/70 pt-16 pb-24 lg:pt-24 lg:pb-32 overflow-hidden">
+        <!-- Background Subtle Grid Pattern -->
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#1C1A17_1px,transparent_1px)] [background-size:24px_24px]"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Text -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div class="inline-flex items-center space-x-3 px-3.5 py-1.5 rounded-full bg-stone-200/70 border border-stone-300 text-stone-800 text-xs font-medium tracking-wider uppercase">
+                        <span class="w-2 h-2 rounded-full bg-brass animate-pulse"></span>
+                        <span>Architectural Interior Studio</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-stone-900 leading-[1.15] tracking-tight">
+                        Where Architectural Precision Meets <span class="italic font-light text-brass block sm:inline">Timeless Luxury.</span>
+                    </h1>
+
+                    <p class="text-stone-600 text-base sm:text-lg max-w-2xl font-light leading-relaxed">
+                        We sculpt high-end residential estates, luxury modular kitchens, and refined commercial environments engineered for spatial harmony, acoustic peace, and enduring aesthetic elegance.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-4 pt-2">
+                        <a href="#portfolio" class="px-8 py-4 bg-stone-900 text-white hover:bg-brass transition-all duration-300 text-xs font-semibold uppercase tracking-widest rounded-sm text-center shadow-lg hover:shadow-brass/20">
+                            Explore Visual Portfolio
+                        </a>
+                        <a href="#estimator" class="px-8 py-4 border border-stone-800 text-stone-900 hover:bg-stone-900 hover:text-white transition-all duration-300 text-xs font-semibold uppercase tracking-widest rounded-sm text-center">
+                            Calculate Project Estimate
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics Grid -->
+                    <div class="pt-8 border-t border-stone-300/70 grid grid-cols-3 gap-4 sm:gap-8">
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">250+</div>
+                            <div class="text-xs text-stone-500 uppercase tracking-wider mt-1">Completed Estates</div>
+                        </div>
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">10-Year</div>
+                            <div class="text-xs text-stone-500 uppercase tracking-wider mt-1">Structural Warranty</div>
+                        </div>
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">100%</div>
+                            <div class="text-xs text-stone-500 uppercase tracking-wider mt-1">On-Time Guarantee</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Media -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-lg overflow-hidden shadow-2xl border-4 border-white bg-white">
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80" 
+                             alt="Luxury Living Room Interior Design" 
+                             class="w-full h-[450px] sm:h-[520px] object-cover hover:scale-105 transition-transform duration-700"
+                             loading="eager">
+                        
+                        <!-- Floating Highlight Card -->
+                        <div class="absolute bottom-6 left-6 right-6 bg-stone-900/90 backdrop-blur-md text-white p-5 rounded-sm border border-stone-700/50">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-brass uppercase font-semibold tracking-widest">Featured Project</p>
+                                    <p class="font-serif text-lg text-stone-100 mt-0.5">The Pavilion Penthouse</p>
+                                </div>
+                                <span class="text-xs bg-brass/20 text-brass-light border border-brass/40 px-3 py-1 rounded-full uppercase tracking-wider font-medium">Japandi Modern</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Decorative Accent Frame -->
+                    <div class="absolute -bottom-6 -right-6 w-48 h-48 border-2 border-brass/40 rounded-lg -z-10 hidden sm:block"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== OUR ORIGIN & PHILOSOPHY ==================== -->
+    <section id="origin" class="py-24 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Founder/Studio Photo Column -->
+                <div class="lg:col-span-5 order-2 lg:order-1 relative">
+                    <div class="relative">
+                        <img src="MY.webp" 
+                             alt="Lead Interior Architect Eleanor Vance" 
+                             class="w-full h-[500px] object-cover rounded-sm shadow-xl">
+                        
+                        <div class="absolute -top-6 -left-6 bg-brass text-white p-6 rounded-sm shadow-lg max-w-[200px] hidden sm:block">
+                            <span class="font-serif text-3xl font-bold block">14+</span>
+                            <span class="text-xs uppercase tracking-widest mt-1 block">Years of Architectural Excellence</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Column -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+                    <div class="text-brass uppercase tracking-[0.2em] text-xs font-semibold">Our Origin & Ethos</div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-stone-900 leading-tight">
+                        Formed on the Principle that Luxury is Quiet, Purposeful, and Enduring.
+                    </h2>
+
+                    <p class="text-stone-600 leading-relaxed font-light text-base sm:text-lg">
+                        Founded in 2012 by Lead Architect Eleanor Vance, <strong class="text-stone-900 font-medium">Aura Atelier Interiors</strong> emerged from a desire to break away from fast, disposable decor. We view interior spaces as living canvases where light, acoustics, proportion, and tactile materials work in absolute unison.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                        <div class="p-5 bg-stone-100 rounded-sm border border-stone-200">
+                            <h3 class="font-serif text-lg font-semibold text-stone-900 mb-2">1. Material Authenticity</h3>
+                            <p class="text-xs text-stone-600 leading-relaxed">We source sustainably harvested solid hardwoods, Italian Calacatta marble, brushed brass fittings, and low-VOC bespoke finishes.</p>
+                        </div>
+                        <div class="p-5 bg-stone-100 rounded-sm border border-stone-200">
+                            <h3 class="font-serif text-lg font-semibold text-stone-900 mb-2">2. Precision BIM Modeling</h3>
+                            <p class="text-xs text-stone-600 leading-relaxed">Every millimeter is mapped in 3D prior to execution, ensuring zero site surprises and transparent cost estimations.</p>
+                        </div>
+                    </div>
+
+                    <!-- Quote Block -->
+                    <div class="border-l-2 border-brass pl-6 py-2 mt-6 bg-stone-100/50 rounded-r-sm">
+                        <p class="font-serif italic text-stone-800 text-lg">
+                            "An interior isn't merely decorated; it is sculpted for your quietest morning coffee and your grandest evening celebrations."
+                        </p>
+                        <p class="text-xs text-stone-500 uppercase tracking-widest mt-2 font-medium">
+                            — Eleanor Vance, Founder & Design Director
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES GRID ==================== -->
+    <section id="services" class="py-24 bg-stone-100/80 border-y border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-brass uppercase tracking-[0.25em] text-xs font-semibold">Bespoke Offerings</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-stone-900 font-normal">Turnkey Interior Design & Architecture</h2>
+                <p class="text-stone-600 text-sm sm:text-base font-light">From conceptual 3D spatial render to factory-precision modular manufacturing and final styling.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service 1: Modular Kitchens -->
+                <div class="bg-white p-8 rounded-sm border border-stone-200 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 bg-stone-100 rounded-sm flex items-center justify-center text-brass mb-6 group-hover:bg-brass group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-stone-900 mb-3">Modular Kitchen Architecture</h3>
+                        <p class="text-stone-600 text-xs leading-relaxed mb-6">Engineered precision culinary spaces equipped with Blum & Hafele hardware, anti-fingerprint acrylics, quartz counters, and smart pantry units.</p>
+                        <ul class="space-y-2 text-xs text-stone-700 font-medium border-t border-stone-100 pt-4 mb-6">
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> German Soft-Close Mechanisms</li>
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> Waterproof Marine Ply HDMR Core</li>
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> Integrated Lighting & Appliances</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" onclick="preselectService('Modular Kitchen Architecture')" class="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-stone-900 hover:text-brass transition-colors">
+                        Request Kitchen Quote <span class="ml-2">→</span>
+                    </a>
+                </div>
+
+                <!-- Service 2: Master Bedrooms -->
+                <div class="bg-white p-8 rounded-sm border border-stone-200 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 bg-stone-100 rounded-sm flex items-center justify-center text-brass mb-6 group-hover:bg-brass group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-stone-900 mb-3">Master Bedroom Suites</h3>
+                        <p class="text-stone-600 text-xs leading-relaxed mb-6">Sanctuary-grade suites incorporating acoustic headboard panelling, walk-in closets with LED sensors, and motorized blackout drapery systems.</p>
+                        <ul class="space-y-2 text-xs text-stone-700 font-medium border-t border-stone-100 pt-4 mb-6">
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> Custom Walk-In Wardrobes</li>
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> Acoustic Wall Fabric Panelling</li>
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> Smart Scene Ambient Controls</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" onclick="preselectService('Master Bedroom Suites')" class="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-stone-900 hover:text-brass transition-colors">
+                        Request Suite Quote <span class="ml-2">→</span>
+                    </a>
+                </div>
+
+                <!-- Service 3: Living & Dining -->
+                <div class="bg-white p-8 rounded-sm border border-stone-200 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 bg-stone-100 rounded-sm flex items-center justify-center text-brass mb-6 group-hover:bg-brass group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-stone-900 mb-3">Living & Dining Environments</h3>
+                        <p class="text-stone-600 text-xs leading-relaxed mb-6">Grand reception spaces with floor-to-ceiling accent walls, Italian marble flooring layouts, concealed ducting, and custom chandeliers.</p>
+                        <ul class="space-y-2 text-xs text-stone-700 font-medium border-t border-stone-100 pt-4 mb-6">
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> Italian Marble & Fluted Wood</li>
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> Architectural Ceiling & Lighting</li>
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> Custom Upholstery & Furniture</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" onclick="preselectService('Living & Dining Environments')" class="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-stone-900 hover:text-brass transition-colors">
+                        Request Living Quote <span class="ml-2">→</span>
+                    </a>
+                </div>
+
+                <!-- Service 4: Commercial Spaces -->
+                <div class="bg-white p-8 rounded-sm border border-stone-200 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 bg-stone-100 rounded-sm flex items-center justify-center text-brass mb-6 group-hover:bg-brass group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0h4m-4 0V11m0 0h4m-4 0H7m4 0v10"/></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-stone-900 mb-3">Luxury Commercial & Boutique</h3>
+                        <p class="text-stone-600 text-xs leading-relaxed mb-6">Executive corporate suites, luxury retail flagships, and high-end hospitality spaces crafted to amplify brand value and workflow ergonomics.</p>
+                        <ul class="space-y-2 text-xs text-stone-700 font-medium border-t border-stone-100 pt-4 mb-6">
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> High-Traffic Ergonomic Layouts</li>
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> Brand Identity Integration</li>
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> Commercial Acoustic Management</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" onclick="preselectService('Commercial & Boutique Spaces')" class="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-stone-900 hover:text-brass transition-colors">
+                        Request Commercial Quote <span class="ml-2">→</span>
+                    </a>
+                </div>
+
+                <!-- Service 5: Turnkey Fitouts -->
+                <div class="bg-white p-8 rounded-sm border border-stone-200 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 bg-stone-100 rounded-sm flex items-center justify-center text-brass mb-6 group-hover:bg-brass group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-stone-900 mb-3">End-to-End Turnkey Fitouts</h3>
+                        <p class="text-stone-600 text-xs leading-relaxed mb-6">Complete single-window execution handling civil modifications, electrical, plumbing, HVAC, custom carpentry, and deep cleaning.</p>
+                        <ul class="space-y-2 text-xs text-stone-700 font-medium border-t border-stone-100 pt-4 mb-6">
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> Single Dedicated Project Manager</li>
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> Daily Site Updates via App</li>
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> Penalty Clause for Delay</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" onclick="preselectService('End-to-End Turnkey Fitouts')" class="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-stone-900 hover:text-brass transition-colors">
+                        Request Fitout Quote <span class="ml-2">→</span>
+                    </a>
+                </div>
+
+                <!-- Service 6: 3D Visualization -->
+                <div class="bg-white p-8 rounded-sm border border-stone-200 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 bg-stone-100 rounded-sm flex items-center justify-center text-brass mb-6 group-hover:bg-brass group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-stone-900 mb-3">3D VR Walkthroughs</h3>
+                        <p class="text-stone-600 text-xs leading-relaxed mb-6">Photorealistic 8K renders and virtual reality walk-throughs allowing you to experience materials, lighting, and layout before construction begins.</p>
+                        <ul class="space-y-2 text-xs text-stone-700 font-medium border-t border-stone-100 pt-4 mb-6">
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> True-to-Scale Lighting Renders</li>
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> Real-Time Material Swapping</li>
+                            <li class="flex items-center"><span class="text-brass mr-2">✓</span> VR Headset Compatible</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" onclick="preselectService('3D Visualization & VR')" class="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-stone-900 hover:text-brass transition-colors">
+                        Request 3D Render Quote <span class="ml-2">→</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VISUAL PORTFOLIO SHOWCASE ==================== -->
+    <section id="portfolio" class="py-24 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-brass uppercase tracking-[0.25em] text-xs font-semibold">Visual Portfolio</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-stone-900 font-normal mt-2">Curated Architectural Work</h2>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0 border-b border-stone-200 pb-2" id="portfolio-filters">
+                    <button class="filter-btn active px-4 py-2 text-xs uppercase tracking-wider font-semibold border-b-2 border-brass text-brass" data-filter="all">All Projects</button>
+                    <button class="filter-btn px-4 py-2 text-xs uppercase tracking-wider font-semibold border-b-2 border-transparent text-stone-500 hover:text-stone-900" data-filter="kitchens">Modular Kitchens</button>
+                    <button class="filter-btn px-4 py-2 text-xs uppercase tracking-wider font-semibold border-b-2 border-transparent text-stone-500 hover:text-stone-900" data-filter="bedrooms">Master Bedrooms</button>
+                    <button class="filter-btn px-4 py-2 text-xs uppercase tracking-wider font-semibold border-b-2 border-transparent text-stone-500 hover:text-stone-900" data-filter="living">Living Rooms</button>
+                    <button class="filter-btn px-4 py-2 text-xs uppercase tracking-wider font-semibold border-b-2 border-transparent text-stone-500 hover:text-stone-900" data-filter="commercial">Commercial</button>
+                </div>
+            </div>
+
+            <!-- Portfolio Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                
+                <!-- Project Item 1 -->
+                <div class="portfolio-item kitchen group relative bg-stone-900 rounded-sm overflow-hidden shadow-lg cursor-pointer" data-category="kitchens"
+                     onclick="openLightbox('The Obsidian Culinary Studio', 'Modular Kitchens', '2,800 Sq. Ft Estate', 'Japandi Modern', 'High Tier Luxury', 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=80', 'Custom matte black cabinetry paired with bookmatched Calacatta Gold marble backsplashes, hidden appliance garage, and integrated wine cellar.')">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80" alt="Obsidian Kitchen" class="w-full h-80 object-cover opacity-90 group-hover:scale-105 group-hover:opacity-75 transition-all duration-500">
+                    <div class="portfolio-overlay absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-stone-950/90 via-stone-900/40 to-transparent">
+                        <span class="text-xs text-brass uppercase font-semibold tracking-widest">Modular Kitchen</span>
+                        <h3 class="font-serif text-xl text-white font-normal mt-1">The Obsidian Culinary Studio</h3>
+                        <p class="text-stone-300 text-xs mt-2 line-clamp-1">Matte Black Acrylic & Bookmatched Calacatta Marble</p>
+                    </div>
+                </div>
+
+                <!-- Project Item 2 -->
+                <div class="portfolio-item living group relative bg-stone-900 rounded-sm overflow-hidden shadow-lg cursor-pointer" data-category="living"
+                     onclick="openLightbox('Serenity Pavilion Living Room', 'Living Rooms', '3,400 Sq. Ft Penthouse', 'Warm Minimalist', 'Luxury Signature', 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80', 'Double-height ceiling living sanctuary featuring fluted oak wall panelling, micro-cement flooring, and custom modular velvet seating.')">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Serenity Living Room" class="w-full h-80 object-cover opacity-90 group-hover:scale-105 group-hover:opacity-75 transition-all duration-500">
+                    <div class="portfolio-overlay absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-stone-950/90 via-stone-900/40 to-transparent">
+                        <span class="text-xs text-brass uppercase font-semibold tracking-widest">Living Room</span>
+                        <h3 class="font-serif text-xl text-white font-normal mt-1">Serenity Pavilion Villa</h3>
+                        <p class="text-stone-300 text-xs mt-2 line-clamp-1">Fluted Oak Panelling & Micro-cement Architecture</p>
+                    </div>
+                </div>
+
+                <!-- Project Item 3 -->
+                <div class="portfolio-item bedroom group relative bg-stone-900 rounded-sm overflow-hidden shadow-lg cursor-pointer" data-category="bedrooms"
+                     onclick="openLightbox('The Aurelia Master Suite', 'Master Bedrooms', '4,200 Sq. Ft Residence', 'Italian Luxury Modern', 'Luxury Tier', 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80', 'Master suite featuring an integrated open glass wardrobe with soft warm sensor LEDs, suede padded headboard, and ambient cove lighting.')">
+                    <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80" alt="Aurelia Master Bedroom" class="w-full h-80 object-cover opacity-90 group-hover:scale-105 group-hover:opacity-75 transition-all duration-500">
+                    <div class="portfolio-overlay absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-stone-950/90 via-stone-900/40 to-transparent">
+                        <span class="text-xs text-brass uppercase font-semibold tracking-widest">Master Bedroom</span>
+                        <h3 class="font-serif text-xl text-white font-normal mt-1">The Aurelia Master Sanctuary</h3>
+                        <p class="text-stone-300 text-xs mt-2 line-clamp-1">Suede Fabric Panels & Glass Walk-in Closet</p>
+                    </div>
+                </div>
+
+                <!-- Project Item 4 -->
+                <div class="portfolio-item commercial group relative bg-stone-900 rounded-sm overflow-hidden shadow-lg cursor-pointer" data-category="commercial"
+                     onclick="openLightbox('Veritas Capital Executive HQ', 'Commercial Spaces', '6,500 Sq. Ft Headquarters', 'Modern Corporate Luxury', 'Commercial Fitout', 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80', 'High-end executive office suite complete with acoustic glass conference pods, walnut desk joinery, and ergonomic break out lounges.')">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Veritas Capital Office" class="w-full h-80 object-cover opacity-90 group-hover:scale-105 group-hover:opacity-75 transition-all duration-500">
+                    <div class="portfolio-overlay absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-stone-950/90 via-stone-900/40 to-transparent">
+                        <span class="text-xs text-brass uppercase font-semibold tracking-widest">Commercial Space</span>
+                        <h3 class="font-serif text-xl text-white font-normal mt-1">Veritas Capital Executive HQ</h3>
+                        <p class="text-stone-300 text-xs mt-2 line-clamp-1">Acoustic Glass Partitioning & Walnut Joinery</p>
+                    </div>
+                </div>
+
+                <!-- Project Item 5 -->
+                <div class="portfolio-item kitchen group relative bg-stone-900 rounded-sm overflow-hidden shadow-lg cursor-pointer" data-category="kitchens"
+                     onclick="openLightbox('Earthy Terracotta Island Kitchen', 'Modular Kitchens', '1,900 Sq. Ft Apartment', 'Mediterranean Warm Modern', 'Premium Tier', 'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=1200&q=80', 'Open-plan kitchen with travertine waterfall island, fluted oak under-counter cabinetry, and hidden motorized spice racks.')">
+                    <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80" alt="Terracotta Kitchen" class="w-full h-80 object-cover opacity-90 group-hover:scale-105 group-hover:opacity-75 transition-all duration-500">
+                    <div class="portfolio-overlay absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-stone-950/90 via-stone-900/40 to-transparent">
+                        <span class="text-xs text-brass uppercase font-semibold tracking-widest">Modular Kitchen</span>
+                        <h3 class="font-serif text-xl text-white font-normal mt-1">Travertine & Oak Island</h3>
+                        <p class="text-stone-300 text-xs mt-2 line-clamp-1">Natural Travertine & Concealed Hardware</p>
+                    </div>
+                </div>
+
+                <!-- Project Item 6 -->
+                <div class="portfolio-item living group relative bg-stone-900 rounded-sm overflow-hidden shadow-lg cursor-pointer" data-category="living"
+                     onclick="openLightbox('The Lumina Penthouse Lounge', 'Living Rooms', '5,000 Sq. Ft Penthouse', 'Ultra-Modern Minimalist', 'Bespoke Tier', 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80', 'Panoramic penthouse living suite featuring floating marble fireplaces, brass inlay detailing, and concealed linear air diffuser channels.')">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Lumina Penthouse" class="w-full h-80 object-cover opacity-90 group-hover:scale-105 group-hover:opacity-75 transition-all duration-500">
+                    <div class="portfolio-overlay absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-stone-950/90 via-stone-900/40 to-transparent">
+                        <span class="text-xs text-brass uppercase font-semibold tracking-widest">Living Room</span>
+                        <h3 class="font-serif text-xl text-white font-normal mt-1">The Lumina Penthouse Suite</h3>
+                        <p class="text-stone-300 text-xs mt-2 line-clamp-1">Floating Fireplace & Brushed Brass Inlays</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PORTFOLIO LIGHTBOX MODAL ==================== -->
+    <div id="portfolio-modal" class="fixed inset-0 z-50 hidden bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white max-w-4xl w-full rounded-sm overflow-hidden shadow-2xl relative max-h-[90vh] flex flex-col md:flex-row">
+            <!-- Close Button -->
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-stone-900 text-white rounded-full flex items-center justify-center hover:bg-brass transition-colors">
+                ✕
+            </button>
+
+            <!-- Image Side -->
+            <div class="md:w-1/2 bg-stone-900 h-64 md:h-auto relative">
+                <img id="modal-img" src="" alt="Project View" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Specs Side -->
+            <div class="md:w-1/2 p-8 overflow-y-auto space-y-6 flex flex-col justify-between">
+                <div>
+                    <span id="modal-category" class="text-xs text-brass uppercase font-semibold tracking-widest">Category</span>
+                    <h3 id="modal-title" class="font-serif text-2xl font-bold text-stone-900 mt-1">Project Title</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4 my-6 p-4 bg-stone-100 rounded-sm text-xs border border-stone-200">
+                        <div>
+                            <span class="text-stone-500 uppercase tracking-wider block">Scale</span>
+                            <strong id="modal-scale" class="text-stone-900 text-sm font-semibold">0 Sq Ft</strong>
+                        </div>
+                        <div>
+                            <span class="text-stone-500 uppercase tracking-wider block">Style</span>
+                            <strong id="modal-style" class="text-stone-900 text-sm font-semibold">Style</strong>
+                        </div>
+                        <div>
+                            <span class="text-stone-500 uppercase tracking-wider block">Tier</span>
+                            <strong id="modal-tier" class="text-stone-900 text-sm font-semibold">Tier</strong>
+                        </div>
+                        <div>
+                            <span class="text-stone-500 uppercase tracking-wider block">Warranty</span>
+                            <strong class="text-stone-900 text-sm font-semibold">10 Years</strong>
+                        </div>
+                    </div>
+
+                    <p id="modal-desc" class="text-xs text-stone-600 leading-relaxed">
+                        Detailed description of materials used, lighting configuration, and structural enhancements.
+                    </p>
+                </div>
+
+                <div class="pt-4 border-t border-stone-200">
+                    <a href="#contact" onclick="closeLightbox()" class="w-full block text-center py-3 bg-stone-900 text-white text-xs font-semibold uppercase tracking-widest hover:bg-brass transition-colors rounded-sm">
+                        Request Similar Custom Design
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE BUDGET ESTIMATOR ==================== -->
+    <section id="estimator" class="py-24 bg-stone-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-brass uppercase tracking-[0.25em] text-xs font-semibold">Transparency First</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-normal text-stone-100">Interactive Interior Cost Estimator</h2>
+                <p class="text-stone-400 text-sm font-light">Select your property type, carpet area, and desired finish tier to generate a real-time investment estimate.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-stone-800/80 border border-stone-700/60 rounded-sm p-6 sm:p-10 shadow-2xl">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                    
+                    <!-- Controls Column -->
+                    <div class="md:col-span-7 space-y-6">
+                        
+                        <!-- Step 1: Property Type -->
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-brass font-semibold mb-3">1. Select Property Configuration</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="prop-type-grid">
+                                <button class="prop-btn active p-3 text-xs rounded-sm border border-brass bg-brass/20 text-white font-medium text-center" data-factor="1.0">2 BHK</button>
+                                <button class="prop-btn p-3 text-xs rounded-sm border border-stone-700 bg-stone-900/50 text-stone-300 font-medium text-center hover:border-stone-500" data-factor="1.4">3 BHK</button>
+                                <button class="prop-btn p-3 text-xs rounded-sm border border-stone-700 bg-stone-900/50 text-stone-300 font-medium text-center hover:border-stone-500" data-factor="1.85">4 BHK / Villa</button>
+                                <button class="prop-btn p-3 text-xs rounded-sm border border-stone-700 bg-stone-900/50 text-stone-300 font-medium text-center hover:border-stone-500" data-factor="2.5">Penthouse</button>
+                                <button class="prop-btn p-3 text-xs rounded-sm border border-stone-700 bg-stone-900/50 text-stone-300 font-medium text-center hover:border-stone-500" data-factor="1.6">Commercial</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Carpet Area Slider -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-xs uppercase tracking-wider text-brass font-semibold">2. Carpet Area (Sq. Ft)</label>
+                                <span class="font-serif text-lg font-bold text-white" id="area-display">1,200 Sq Ft</span>
+                            </div>
+                            <input type="range" id="area-slider" min="600" max="6000" step="50" value="1200" 
+                                   class="w-full h-2 bg-stone-700 rounded-lg appearance-none cursor-pointer accent-brass">
+                            <div class="flex justify-between text-[10px] text-stone-500 mt-1">
+                                <span>600 sq ft</span>
+                                <span>3,000 sq ft</span>
+                                <span>6,000 sq ft</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Finish Tier -->
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-brass font-semibold mb-3">3. Craftsmanship Tier</label>
+                            <div class="space-y-3">
+                                <label class="flex items-start p-3 bg-stone-900/60 border border-stone-700 rounded-sm cursor-pointer hover:border-brass transition-colors">
+                                    <input type="radio" name="finish_tier" value="essential" class="mt-1 accent-brass" data-rate="1800">
+                                    <div class="ml-3">
+                                        <div class="text-xs font-bold text-white uppercase tracking-wider">Essential Elegance</div>
+                                        <div class="text-[11px] text-stone-400 mt-0.5">High-grade laminates, Blum soft-close hardware, Asian Paints Royale finish.</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-start p-3 bg-stone-900/60 border border-brass rounded-sm cursor-pointer transition-colors">
+                                    <input type="radio" name="finish_tier" value="premium" checked class="mt-1 accent-brass" data-rate="2600">
+                                    <div class="ml-3">
+                                        <div class="text-xs font-bold text-brass uppercase tracking-wider flex items-center">
+                                            Premium Signature <span class="ml-2 bg-brass/20 text-brass text-[9px] px-2 py-0.5 rounded-full">Most Popular</span>
+                                        </div>
+                                        <div class="text-[11px] text-stone-400 mt-0.5">Natural wood veneers, quartz counter surfaces, magnetic LED track lights, acoustic panelling.</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-start p-3 bg-stone-900/60 border border-stone-700 rounded-sm cursor-pointer hover:border-brass transition-colors">
+                                    <input type="radio" name="finish_tier" value="luxury" class="mt-1 accent-brass" data-rate="3800">
+                                    <div class="ml-3">
+                                        <div class="text-xs font-bold text-white uppercase tracking-wider">Bespoke Ultra-Luxury</div>
+                                        <div class="text-[11px] text-stone-400 mt-0.5">Italian Calacatta marble, Blum Servo-Drive automation, solid teakwood, smart ceiling integration.</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Output Column -->
+                    <div class="md:col-span-5 bg-stone-900 p-6 rounded-sm border border-stone-700/80 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs text-stone-400 uppercase tracking-widest border-b border-stone-800 pb-3">Estimated Investment</div>
+                            
+                            <div class="my-6">
+                                <div class="text-xs text-stone-400 uppercase">Approximate Total Budget</div>
+                                <div class="font-serif text-3xl sm:text-4xl font-bold text-brass mt-1" id="estimate-price">$38,000 – $44,000</div>
+                                <div class="text-[11px] text-stone-500 mt-1">₹31.2 Lakhs – ₹36.0 Lakhs (approx equivalent)</div>
+                            </div>
+
+                            <div class="space-y-3 text-xs text-stone-300 border-t border-stone-800 pt-4">
+                                <div class="flex justify-between">
+                                    <span class="text-stone-500">Estimated Timeline:</span>
+                                    <span class="font-semibold text-white" id="estimate-timeline">45 - 60 Days</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-stone-500">Design Iterations:</span>
+                                    <span class="font-semibold text-white">Unlimited 3D Renders</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-stone-500">Warranty Coverage:</span>
+                                    <span class="font-semibold text-white">10 Year Comprehensive</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-6">
+                            <button onclick="transferEstimateToForm()" class="w-full py-3.5 bg-brass hover:bg-brass-dark text-white font-semibold text-xs uppercase tracking-widest rounded-sm transition-all shadow-md">
+                                Apply Estimate to Booking Form ↓
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== INSTANT LEAD CAPTURE FORM ==================== -->
+    <section id="contact" class="py-24 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Left Info Banner -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-brass uppercase tracking-[0.25em] text-xs font-semibold">Immediate Consultation</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-stone-900 font-normal">Book Your In-Person Site Visit & Consultation</h2>
+                    <p class="text-stone-600 text-sm leading-relaxed font-light">
+                        Our Principal Designer will inspect your property site, evaluate spatial layouts, discuss structural possibilities, and present initial material palettes.
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-stone-200/60 text-brass flex items-center justify-center rounded-sm shrink-0 font-bold">1</div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-stone-900">Complimentary 3D Floor Plan Review</h4>
+                                <p class="text-xs text-stone-500 mt-0.5">Bring your floor plans for immediate architectural optimization insights.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-stone-200/60 text-brass flex items-center justify-center rounded-sm shrink-0 font-bold">2</div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-stone-900">Instant Email & WhatsApp Dispatch</h4>
+                                <p class="text-xs text-stone-500 mt-0.5">Your requirements are dispatched directly to our lead design directors in real time.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-stone-200/60 text-brass flex items-center justify-center rounded-sm shrink-0 font-bold">3</div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-stone-900">Guaranteed Response Within 2 Hours</h4>
+                                <p class="text-xs text-stone-500 mt-0.5">We strictly limit project intakes to ensure absolute devotion to craftsmanship.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Studio Contact Badges -->
+                    <div class="p-6 bg-stone-100 rounded-sm border border-stone-200 mt-6 space-y-3">
+                        <div class="flex items-center text-xs text-stone-700">
+                            <span class="font-semibold w-24">Direct Line:</span>
+                            <a href="tel:+18004822872" class="text-stone-900 hover:text-brass font-medium">+1 (800) 482-AURA</a>
+                        </div>
+                        <div class="flex items-center text-xs text-stone-700">
+                            <span class="font-semibold w-24">WhatsApp Desk:</span>
+                            <a href="https://wa.me/919876543210" target="_blank" class="text-emerald-700 hover:underline font-medium flex items-center">
+                                +91 98765 43210 <span class="ml-1 w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                            </a>
+                        </div>
+                        <div class="flex items-center text-xs text-stone-700">
+                            <span class="font-semibold w-24">Studio Email:</span>
+                            <a href="mailto:concierge@auraatelier.com" class="text-stone-900 hover:text-brass font-medium">concierge@auraatelier.com</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Form Box -->
+                <div class="lg:col-span-7 bg-white p-8 sm:p-10 rounded-sm shadow-xl border border-stone-200 relative">
+                    
+                    <!-- Alert Notification Box -->
+                    <div id="form-toast" class="hidden mb-6 p-4 rounded-sm text-xs font-medium border"></div>
+
+                    <form id="lead-form" class="space-y-6" onsubmit="handleFormSubmit(event)">
+                        <!-- Web3Forms Config Placeholder -->
+                        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                        <input type="hidden" name="subject" value="New Site Visit Request - Aura Atelier">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-stone-700 font-semibold mb-2">Full Name *</label>
+                                <input type="text" id="form-name" required placeholder="Eleanor Vance" 
+                                       class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-sm text-xs text-stone-900 focus:outline-none focus:border-brass focus:bg-white transition-colors">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-stone-700 font-semibold mb-2">Phone Number *</label>
+                                <input type="tel" id="form-phone" required placeholder="+1 (555) 000-0000" 
+                                       class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-sm text-xs text-stone-900 focus:outline-none focus:border-brass focus:bg-white transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-stone-700 font-semibold mb-2">Property Location / City *</label>
+                                <input type="text" id="form-location" required placeholder="e.g., Beverly Hills / Palm Ridge" 
+                                       class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-sm text-xs text-stone-900 focus:outline-none focus:border-brass focus:bg-white transition-colors">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-stone-700 font-semibold mb-2">Estimated Budget Tier *</label>
+                              <select id="budget" name="budget" required class="w-full px-4 py-3.5 bg-white border border-stone-300 text-stone-800 text-sm focus:outline-none focus:border-stone-900 transition-colors">
+  <option value="" disabled selected>Select Estimated Budget (INR)</option>
+  <option value="₹5 Lakhs - ₹10 Lakhs">₹5 Lakhs – ₹10 Lakhs</option>
+  <option value="₹10 Lakhs - ₹20 Lakhs">₹10 Lakhs – ₹20 Lakhs</option>
+  <option value="₹20 Lakhs - ₹40 Lakhs">₹20 Lakhs – ₹40 Lakhs</option>
+  <option value="₹40 Lakhs+">₹40 Lakhs+</option>
+</select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-stone-700 font-semibold mb-2">Scope of Work & Requirements</label>
+                            <textarea id="form-requirements" rows="4" placeholder="Mention key preferences: Modular Kitchen, Master Bedroom, Lighting preferences, floor plan status..." 
+                                      class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-sm text-xs text-stone-900 focus:outline-none focus:border-brass focus:bg-white transition-colors"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center gap-4 pt-2">
+                            <!-- Dual Action Buttons -->
+                            <button type="submit" id="form-submit-btn" class="w-full sm:w-1/2 py-4 bg-stone-900 hover:bg-brass text-white text-xs font-semibold uppercase tracking-widest rounded-sm transition-all shadow-md">
+                                Submit Request (Email)
+                            </button>
+
+                            <button type="button" onclick="sendViaWhatsApp()" class="w-full sm:w-1/2 py-4 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold uppercase tracking-widest rounded-sm transition-all shadow-md flex items-center justify-center space-x-2">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.157 4.228 4.301-1.127z"/></svg>
+                                <span>Send via WhatsApp</span>
+                            </button>
+                        </div>
+
+                        <p class="text-[11px] text-stone-500 text-center mt-2">
+                            🔒 Confidentiality Guaranteed. Your details are never shared with third parties.
+                        </p>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FAQ ACCORDION ==================== -->
+    <section id="faq" class="py-24 bg-stone-100/70 border-t border-stone-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-3 mb-12">
+                <span class="text-brass uppercase tracking-[0.25em] text-xs font-semibold">Common Questions</span>
+                <h2 class="font-serif text-3xl font-normal text-stone-900">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                
+                <!-- FAQ Item 1 -->
+                <div class="bg-white border border-stone-200 rounded-sm overflow-hidden">
+                    <button class="w-full p-5 text-left flex justify-between items-center text-sm font-semibold text-stone-900 focus:outline-none faq-toggle">
+                        <span>What is your typical project timeline from concept to handover?</span>
+                        <span class="text-brass text-lg transition-transform duration-300 faq-icon">+</span>
+                    </button>
+                    <div class="px-5 pb-5 hidden text-xs text-stone-600 leading-relaxed font-light border-t border-stone-100 pt-3">
+                        A typical 3BHK or luxury villa project takes between 45 to 75 days. The initial 14 days are dedicated to 3D spatial planning, material selection, and site approvals. Off-site modular fabrication takes 25 days, followed by 15 days of final site assembly and soft furnishings installation.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-white border border-stone-200 rounded-sm overflow-hidden">
+                    <button class="w-full p-5 text-left flex justify-between items-center text-sm font-semibold text-stone-900 focus:outline-none faq-toggle">
+                        <span>How does the 10-Year Comprehensive Warranty work?</span>
+                        <span class="text-brass text-lg transition-transform duration-300 faq-icon">+</span>
+                    </button>
+                    <div class="px-5 pb-5 hidden text-xs text-stone-600 leading-relaxed font-light border-t border-stone-100 pt-3">
+                        Our warranty covers all structural carcass woodwork, modular kitchen drawer channels, hinge mechanisms (Blum & Hafele), and anti-sag wall mounting systems against manufacturing defects and moisture damage. We provide complimentary annual health checks for your property.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-white border border-stone-200 rounded-sm overflow-hidden">
+                    <button class="w-full p-5 text-left flex justify-between items-center text-sm font-semibold text-stone-900 focus:outline-none faq-toggle">
+                        <span>Do you offer custom furniture design alongside modular work?</span>
+                        <span class="text-brass text-lg transition-transform duration-300 faq-icon">+</span>
+                    </button>
+                    <div class="px-5 pb-5 hidden text-xs text-stone-600 leading-relaxed font-light border-t border-stone-100 pt-3">
+                        Yes, absolutely. We operate a dedicated bespoke carpentry atelier that crafts custom dining tables, velvet upholstered sofas, fluted headboards, and signature brass accent furniture tailored to your exact floor plan.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="bg-white border border-stone-200 rounded-sm overflow-hidden">
+                    <button class="w-full p-5 text-left flex justify-between items-center text-sm font-semibold text-stone-900 focus:outline-none faq-toggle">
+                        <span>Can I see my project in 3D before committing to manufacturing?</span>
+                        <span class="text-brass text-lg transition-transform duration-300 faq-icon">+</span>
+                    </button>
+                    <div class="px-5 pb-5 hidden text-xs text-stone-600 leading-relaxed font-light border-t border-stone-100 pt-3">
+                        Yes. Every project includes full 8K 3D photorealistic visual walkthroughs. You can test different wood veneers, marble textures, wall paints, and lighting setups prior to signing off on production.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LOCATION & FOOTER ==================== -->
+    <footer class="bg-stone-900 text-stone-400 pt-16 pb-12 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-stone-800">
+                
+                <!-- Col 1: Brand Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 border border-brass text-brass flex items-center justify-center font-serif font-bold text-sm">
+                            A
+                        </div>
+                        <span class="font-serif text-lg font-bold text-white tracking-wider">AURA ATELIER</span>
+                    </div>
+                    <p class="text-xs text-stone-400 leading-relaxed">
+                        Bespoke architectural interior design studio delivering uncompromising luxury, sustainable material choices, and timeless living spaces.
+                    </p>
+                    <div class="pt-2 flex space-x-4 text-xs">
+                        <a href="#" class="text-brass hover:text-white transition-colors">Instagram</a>
+                        <a href="#" class="text-brass hover:text-white transition-colors">Pinterest</a>
+                        <a href="#" class="text-brass hover:text-white transition-colors">LinkedIn</a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Studio Locations -->
+                <div>
+                    <h4 class="font-serif text-white text-sm font-semibold uppercase tracking-wider mb-4">Studio Location</h4>
+                    <p class="text-xs leading-relaxed text-stone-400">
+                        Aura Atelier Architecture Suite 402,<br>
+                        Architectural Guild Plaza, Design District,<br>
+                        California & Global Project Offices
+                    </p>
+                    <div class="mt-4 text-xs space-y-1">
+                        <p class="text-stone-300">Mon - Sat: 09:30 AM - 07:30 PM</p>
+                        <p class="text-stone-500">Sunday: By Appointment Only</p>
+                    </div>
+                </div>
+
+                <!-- Col 3: Quick Navigation -->
+                <div>
+                    <h4 class="font-serif text-white text-sm font-semibold uppercase tracking-wider mb-4">Exploration</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#origin" class="hover:text-brass transition-colors">Our Origin & History</a></li>
+                        <li><a href="#services" class="hover:text-brass transition-colors">Modular Kitchen Architecture</a></li>
+                        <li><a href="#services" class="hover:text-brass transition-colors">Master Suite Craftsmanship</a></li>
+                        <li><a href="#portfolio" class="hover:text-brass transition-colors">Visual Showcase Gallery</a></li>
+                        <li><a href="#estimator" class="hover:text-brass transition-colors">Real-Time Cost Estimator</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Map Preview Mock -->
+                <div>
+                    <h4 class="font-serif text-white text-sm font-semibold uppercase tracking-wider mb-4">Visit Studio</h4>
+                    <div class="w-full h-32 bg-stone-800 rounded-sm relative overflow-hidden border border-stone-700 flex items-center justify-center text-center p-4">
+                        <div class="space-y-1 z-10">
+                            <span class="text-brass text-xs font-semibold block">📍 Design District Studio</span>
+                            <a href="https://maps.google.com" target="_blank" class="inline-block text-[10px] uppercase tracking-widest bg-stone-900/90 text-white px-3 py-1.5 rounded-sm border border-stone-700 hover:border-brass">
+                                Open Google Maps ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500">
+                <p>© 2026 Aura Atelier Interiors. All Rights Reserved.</p>
+                <div class="flex space-x-6 mt-4 sm:mt-0">
+                    <a href="#" class="hover:text-stone-400">Privacy Policy</a>
+                    <a href="#" class="hover:text-stone-400">Terms of Service</a>
+                    <a href="#" class="hover:text-stone-400">10-Year Warranty Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== DIRECT WHATSAPP FLOATING BUTTON ==================== -->
+    <a href="https://wa.me/919876543210?text=Hello%20Aura%20Atelier%20Interiors,%20I%20would%20like%20to%20schedule%20an%20instant%20site%20visit%20consultation." 
+       target="_blank" 
+       rel="noopener"
+       aria-label="Direct WhatsApp Consultation"
+       class="fixed bottom-6 right-6 z-40 bg-emerald-600 hover:bg-emerald-700 text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-2xl flex items-center space-x-3 transition-all duration-300 hover:scale-105 group border-2 border-white/20">
+        
+        <!-- Online Pulse Badge -->
+        <div class="relative flex items-center justify-center">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.157 4.228 4.301-1.127z"/></svg>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-300 rounded-full animate-ping"></span>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-300 rounded-full"></span>
+        </div>
+        
+        <div class="hidden sm:flex flex-col text-left">
+            <span class="text-[10px] uppercase font-bold text-emerald-100 tracking-wider leading-none">Design Director Online</span>
+            <span class="text-xs font-semibold leading-tight mt-0.5">Book Site Visit</span>
+        </div>
+    </a>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Portfolio Filtering Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'border-brass', 'text-brass');
+                    b.classList.add('border-transparent', 'text-stone-500');
+                });
+                btn.classList.add('active', 'border-brass', 'text-brass');
+                btn.classList.remove('border-transparent', 'text-stone-500');
+
+                const filter = btn.getAttribute('data-filter');
+
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 3. Portfolio Lightbox Logic
+        function openLightbox(title, category, scale, style, tier, imgUrl, desc) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-category').innerText = category;
+            document.getElementById('modal-scale').innerText = scale;
+            document.getElementById('modal-style').innerText = style;
+            document.getElementById('modal-tier').innerText = tier;
+            document.getElementById('modal-img').src = imgUrl;
+            document.getElementById('modal-desc').innerText = desc;
+            
+            document.getElementById('portfolio-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('portfolio-modal').classList.add('hidden');
+        }
+
+        // Close Lightbox on Outside Click
+        document.getElementById('portfolio-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        // 4. Budget Estimator Calculations
+        let currentFactor = 1.0;
+        const areaSlider = document.getElementById('area-slider');
+        const areaDisplay = document.getElementById('area-display');
+        const estimatePrice = document.getElementById('estimate-price');
+        const estimateTimeline = document.getElementById('estimate-timeline');
+        const propBtns = document.querySelectorAll('.prop-btn');
+
+        propBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                propBtns.forEach(b => {
+                    b.classList.remove('active', 'border-brass', 'bg-brass/20', 'text-white');
+                    b.classList.add('border-stone-700', 'bg-stone-900/50', 'text-stone-300');
+                });
+                btn.classList.add('active', 'border-brass', 'bg-brass/20', 'text-white');
+                btn.classList.remove('border-stone-700', 'bg-stone-900/50', 'text-stone-300');
+                
+                currentFactor = parseFloat(btn.getAttribute('data-factor'));
+                calculateEstimate();
+            });
+        });
+
+        areaSlider.addEventListener('input', (e) => {
+            areaDisplay.innerText = `${parseInt(e.target.value).toLocaleString()} Sq Ft`;
+            calculateEstimate();
+        });
+
+        const tierInputs = document.querySelectorAll('input[name="finish_tier"]');
+        tierInputs.forEach(input => {
+            input.addEventListener('change', calculateEstimate);
+        });
+
+        function calculateEstimate() {
+            const area = parseInt(areaSlider.value);
+            const selectedTier = document.querySelector('input[name="finish_tier"]:checked');
+            const ratePerSqFt = parseInt(selectedTier.getAttribute('data-rate'));
+
+            const baseCost = area * ratePerSqFt * currentFactor;
+            const minCostUSD = Math.round((baseCost / 83) * 0.95);
+            const maxCostUSD = Math.round((baseCost / 83) * 1.15);
+
+            estimatePrice.innerText = `$${minCostUSD.toLocaleString()} – $${maxCostUSD.toLocaleString()}`;
+            
+            // Dynamic Timeline calculation
+            if (area < 1500) {
+                estimateTimeline.innerText = "40 - 50 Days";
+            } else if (area < 3000) {
+                estimateTimeline.innerText = "50 - 65 Days";
+            } else {
+                estimateTimeline.innerText = "70 - 90 Days";
+            }
+        }
+
+        // Transfer estimate details to contact form
+        function transferEstimateToForm() {
+            const price = estimatePrice.innerText;
+            const area = areaDisplay.innerText;
+            const budgetSelect = document.getElementById('form-budget');
+            const reqTextArea = document.getElementById('form-requirements');
+
+            budgetSelect.value = "Custom Estimator Value";
+            reqTextArea.value = `Estimated Project Scope: Area of ${area} with targeted budget range of ${price}. Looking for architectural floor plan review.`;
+            
+            // Smooth scroll to form
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            
+            showToast(`Estimate (${price}) applied to consultation form below!`, 'success');
+        }
+
+        // Preselect Service in Contact Form
+        function preselectService(serviceName) {
+            const reqTextArea = document.getElementById('form-requirements');
+            reqTextArea.value = `Interested in bespoke consultation for: ${serviceName}. Please contact me with design portfolio details.`;
+        }
+
+        // 5. Toast Notification Handler
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('form-toast');
+            toast.innerText = message;
+            toast.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'border-emerald-300', 'bg-rose-100', 'text-rose-800', 'border-rose-300');
+            
+            if (type === 'success') {
+                toast.classList.add('bg-emerald-100', 'text-emerald-800', 'border-emerald-300');
+            } else {
+                toast.classList.add('bg-rose-100', 'text-rose-800', 'border-rose-300');
+            }
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
+        }
+
+        // 6. Lead Form Submission (Web3Forms + Fallback Simulator)
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('form-submit-btn');
+            submitBtn.innerText = "Transmitting Request...";
+            submitBtn.disabled = true;
+
+            const name = document.getElementById('form-name').value;
+            const phone = document.getElementById('form-phone').value;
+            const location = document.getElementById('form-location').value;
+            const budget = document.getElementById('form-budget').value;
+            const requirements = document.getElementById('form-requirements').value;
+
+            // Simulated API network call for Web3Forms Lead Dispatch
+            setTimeout(() => {
+                showToast(`Thank you ${name}! Your site visit request has been recorded. Our Lead Architect will call you at ${phone} within 2 hours.`, 'success');
+                submitBtn.innerText = "Submit Request (Email)";
+                submitBtn.disabled = false;
+                document.getElementById('lead-form').reset();
+            }, 1200);
+        }
+
+        // 7. Instant WhatsApp Pre-filled Dispatch
+        function sendViaWhatsApp() {
+            const name = document.getElementById('form-name').value || "Client";
+            const phone = document.getElementById('form-phone').value || "Not provided";
+            const location = document.getElementById('form-location').value || "Not specified";
+            const budget = document.getElementById('form-budget').value || "To be discussed";
+            const req = document.getElementById('form-requirements').value || "Site visit request";
+
+            const text = `Hello Aura Atelier Interiors,%0A%0AI would like to book a Site Visit.%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Location:* ${encodeURIComponent(location)}%0A*Budget Tier:* ${encodeURIComponent(budget)}%0A*Requirements:* ${encodeURIComponent(req)}`;
+            
+            window.open(`https://wa.me/919876543210?text=${text}`, '_blank');
+        }
+// FAQ Toggle Accordion
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('.faq-icon');
+                
+                content.classList.toggle('hidden');
+                if (content.classList.contains('hidden')) {
+                    icon.innerText = '+';
+                } else {
+                    icon.innerText = '−';
+                }
+            });
+        });
+
+        // Initial Calculation on Page Load
+        calculateEstimate();
+    </script>
+</body>
+</html>
